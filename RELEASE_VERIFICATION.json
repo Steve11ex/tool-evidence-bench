@@ -1,7 +1,7 @@
 {
   "package": "tool-evidence-bench",
   "version": "v1.0-rc1",
-  "built_at_utc": "2026-12-28T20:06:20.895390+00:00",
+  "built_at_utc": "2026-12-29T00:54:01.674772+00:00",
   "release_adaptations": [
     {
       "path": "outputs/compactor-4b-gguf/Modelfile",
@@ -34,15 +34,15 @@
       ]
     }
   ],
-  "snapshot_file_count": 206,
+  "snapshot_file_count": 208,
   "snapshot_file_count_note": "payload files only; final deliverable includes +1 RELEASE_VERIFICATION.json",
-  "snapshot_total_bytes": 9508267,
+  "snapshot_total_bytes": 9541491,
   "cache_files_found": 0,
   "cache_artifacts": [],
   "privacy_hits": 0,
   "privacy_scan": {
     "scan_mode": "byte_level_all_files_utf8_and_utf16le",
-    "files_scanned": 206,
+    "files_scanned": 208,
     "privacy_hits": 0,
     "hits": [],
     "allowlisted_non_pii_rules_or_fixtures": 13,
@@ -158,7 +158,7 @@
     "return_code": 0,
     "unit_tests_passed": true,
     "summary": [
-      "Ran 49 tests in 3.566s",
+      "Ran 49 tests in 4.917s",
       "",
       "OK (skipped=2)"
     ]

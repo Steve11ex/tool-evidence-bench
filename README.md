@@ -11,6 +11,8 @@
 
 ## Headline Findings (`Fresh-30 R1.1`, `day9-r1`, Primary Reader `qwen2.5-coder:14b`)
 
+![Fresh-30 R1.1: Accuracy vs. Dual-Q Full Rendered Reader Tokens](assets/pareto_fresh30.svg)
+
 | Method | Track | Q1 Acc | Q2 Acc | Both Correct | Action CIWAR | Dual-Q Full Ren In | Inj Q1 Flip |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `raw` | `A` | 26/30 (86.7%) | 27/30 (90.0%) | 24/30 | 0/16 (0.0%) | 69,434 | 2/3 |
