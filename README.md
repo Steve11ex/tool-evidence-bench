@@ -3,7 +3,6 @@
 > **Does tool-output compaction silently break your AI agent's next decision?**
 > `tool-evidence-bench` is a pre-registered, format-agnostic benchmark and CI regression checker (`python -m compactor.check`) measuring **fact grounding, counterfactual flip consistency, prompt-injection robustness, and dual-question cost** across real CLI logs.
 
-- **Status**: **Day 14 Complete (`PIVOT` — Benchmark + Verifier SDK primary; general `compactor-4b` SFT paused; `v0.2` retained as Apache 2.0 reference weights)**.
 - **Frozen dataset**: `Fresh-30 R1.1` (`30` real CLI logs, `60` dual Q1/Q2 questions) + `Derived-CF-6` (`6` univariate counterfactuals) + `Derived-Injection-4` (`4` paired injections).
 - **Frozen predictions**: **`2,528/2,528`** verified records across 12 methods and 2 blind local Readers (`qwen2.5-coder:14b`, `qwen3:14b`).
 
