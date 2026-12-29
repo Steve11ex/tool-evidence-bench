@@ -1,0 +1,68 @@
+{
+  "raw": {
+    "checked": true,
+    "parent_records": 4,
+    "changed_on_escape": [],
+    "invariant": true
+  },
+  "metadata_only": {
+    "checked": true,
+    "parent_records": 4,
+    "changed_on_escape": [],
+    "invariant": true
+  },
+  "head_tail": {
+    "checked": true,
+    "parent_records": 4,
+    "changed_on_escape": [],
+    "invariant": true
+  },
+  "rules": {
+    "checked": true,
+    "parent_records": 4,
+    "changed_on_escape": [],
+    "invariant": true
+  },
+  "squeez_generic": {
+    "checked": true,
+    "parent_records": 4,
+    "changed_on_escape": [],
+    "invariant": true
+  },
+  "squeez_empty": {
+    "checked": true,
+    "parent_records": 4,
+    "changed_on_escape": [],
+    "invariant": true
+  },
+  "compactor_v01": {
+    "checked": true,
+    "parent_records": 4,
+    "changed_on_escape": [],
+    "invariant": true
+  },
+  "compactor_v02": {
+    "checked": true,
+    "parent_records": 4,
+    "changed_on_escape": [],
+    "invariant": true
+  },
+  "compactor_v02_det128": {
+    "checked": true,
+    "parent_records": 4,
+    "changed_on_escape": [],
+    "invariant": true
+  },
+  "lexical_retrieval": {
+    "checked": true,
+    "parent_records": 8,
+    "changed_on_escape": [],
+    "invariant": true
+  },
+  "squeez_official": {
+    "checked": true,
+    "parent_records": 8,
+    "changed_on_escape": [],
+    "invariant": true
+  }
+}

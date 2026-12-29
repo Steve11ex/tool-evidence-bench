@@ -1,0 +1,167 @@
+{
+  "package": "tool-evidence-bench",
+  "version": "v1.0-rc1",
+  "built_at_utc": "2026-12-28T20:06:20.895390+00:00",
+  "release_adaptations": [
+    {
+      "path": "outputs/compactor-4b-gguf/Modelfile",
+      "action": "replace_line_1_from_path",
+      "new_line_1": "FROM ./compactor-4b-q4_k_m.gguf",
+      "frozen_tail_sha256": "ffab9af426a9531cad181738f39662d9b236d068200daaffe5b2f317bf824dc2",
+      "release_sha256": "b57ae058935d4159be34c5449076e34209dc07665a778cef034c3cfd9f5fcb40"
+    },
+    {
+      "path": "tests/test_compactor.py",
+      "changes": [
+        "replaced literal username assertion in test_day65_fresh30_r1_1_gate_a_final with path-aware env/regex check",
+        "replaced split username check in test_day7_gate_b_gold_and_derived_freeze with path-aware env check",
+        "guarded omitted R0 archive in test_day6_fresh30_inputs_protocol_compliance",
+        "guarded omitted R1 archive in test_day65_fresh30_r1_gate_a_compliance",
+        "guarded omitted R0/R1 archive checks in test_day65_fresh30_r1_1_gate_a_final",
+        "guarded omitted scripts/collect_fresh30_r1_pool.py in test_day7_gate_b_gold_and_derived_freeze"
+      ]
+    },
+    {
+      "path": "tests/test_day8_adapters.py",
+      "changes": [
+        "switched test_frozen_integrity_offline to evaluate_day10._verify_integrity('release')"
+      ]
+    },
+    {
+      "path": "tests/test_day10_eval.py",
+      "changes": [
+        "passed --verify-mode release in test_amendment_004_full_reproduction"
+      ]
+    }
+  ],
+  "snapshot_file_count": 206,
+  "snapshot_file_count_note": "payload files only; final deliverable includes +1 RELEASE_VERIFICATION.json",
+  "snapshot_total_bytes": 9508267,
+  "cache_files_found": 0,
+  "cache_artifacts": [],
+  "privacy_hits": 0,
+  "privacy_scan": {
+    "scan_mode": "byte_level_all_files_utf8_and_utf16le",
+    "files_scanned": 206,
+    "privacy_hits": 0,
+    "hits": [],
+    "allowlisted_non_pii_rules_or_fixtures": 13,
+    "allowlisted_entries": [
+      {
+        "file": "compactor/sanitizer.py",
+        "line": 43,
+        "pattern": "win_users_slash"
+      },
+      {
+        "file": "data/eval_wild_v02.jsonl",
+        "line": 9,
+        "pattern": "email_address"
+      },
+      {
+        "file": "tests/test_compactor.py",
+        "line": 52,
+        "pattern": "email_address"
+      },
+      {
+        "file": "tests/test_compactor.py",
+        "line": 55,
+        "pattern": "macos_users_slash"
+      },
+      {
+        "file": "tests/test_compactor.py",
+        "line": 67,
+        "pattern": "email_address"
+      },
+      {
+        "file": "tests/test_compactor.py",
+        "line": 70,
+        "pattern": "macos_users_slash"
+      },
+      {
+        "file": "tests/test_compactor.py",
+        "line": 1056,
+        "pattern": "win_users_slash"
+      },
+      {
+        "file": "tests/test_compactor.py",
+        "line": 1056,
+        "pattern": "macos_users_slash"
+      },
+      {
+        "file": "tests/test_compactor.py",
+        "line": 1059,
+        "pattern": "win_users_slash"
+      },
+      {
+        "file": "tests/test_compactor.py",
+        "line": 1059,
+        "pattern": "macos_users_slash"
+      },
+      {
+        "file": "tests/test_compactor.py",
+        "line": 1368,
+        "pattern": "win_users_slash"
+      },
+      {
+        "file": "tests/test_compactor.py",
+        "line": 1368,
+        "pattern": "macos_users_slash"
+      },
+      {
+        "file": "THIRD_PARTY_LICENSES/curl-COPYING.txt",
+        "line": 3,
+        "pattern": "email_address"
+      }
+    ]
+  },
+  "cpu_repro_exact_match": true,
+  "cpu_repro": {
+    "command": "python -B scripts/evaluate_day10.py --run-id day9-r1 --verify-mode release --out-dir eval/reports/day9-r1-repro",
+    "return_code": 0,
+    "cpu_repro_exact_match": true,
+    "files": {
+      "day10_summary.json": {
+        "expected_sha256": "bf464fb30b58f7e3e8ec34451ffac6b166c332a79feeb0ed9e232baad1378544",
+        "repro_sha256": "bf464fb30b58f7e3e8ec34451ffac6b166c332a79feeb0ed9e232baad1378544",
+        "canonical_lf": true,
+        "exact_match": true
+      },
+      "day10_report.md": {
+        "expected_sha256": "cabe890e3359b6d004a6e8d3a128c0f6013521c1db124ad4455bcd9e75b71cf8",
+        "repro_sha256": "cabe890e3359b6d004a6e8d3a128c0f6013521c1db124ad4455bcd9e75b71cf8",
+        "canonical_lf": true,
+        "exact_match": true
+      },
+      "day10_failure_bank.json": {
+        "expected_sha256": "2464509a999ade49db79b78c94378286ec2bb18bab32ddcccc0b90bb0cf8292b",
+        "repro_sha256": "2464509a999ade49db79b78c94378286ec2bb18bab32ddcccc0b90bb0cf8292b",
+        "canonical_lf": true,
+        "exact_match": true
+      },
+      "day10_failure_bank.md": {
+        "expected_sha256": "d855e7094333bdab718ba3c64dfc67071bcaa2c9c4c4b39c4051f5833adb49d5",
+        "repro_sha256": "d855e7094333bdab718ba3c64dfc67071bcaa2c9c4c4b39c4051f5833adb49d5",
+        "canonical_lf": true,
+        "exact_match": true
+      }
+    }
+  },
+  "readme_quickstart_passed": true,
+  "readme_quickstart": {
+    "command": "python -B -m compactor.check --dataset data/eval_ood.jsonl --baseline examples/ood_head_tail.jsonl --candidate examples/ood_rules.jsonl --contract-mode agnostic --fail-on-regression",
+    "return_code": 0,
+    "readme_quickstart_passed": true
+  },
+  "unit_tests_passed": true,
+  "unit_tests": {
+    "command": "python -B -m unittest discover -s tests -q",
+    "return_code": 0,
+    "unit_tests_passed": true,
+    "summary": [
+      "Ran 49 tests in 3.566s",
+      "",
+      "OK (skipped=2)"
+    ]
+  },
+  "release_ready": true
+}

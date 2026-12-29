@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-12-27T19:07:50+08:00",
+  "selection_seed": 20261227,
+  "protocol": {
+    "path": "PROTOCOL.md",
+    "sha256": "38a35e0f25a8abcd5094ac8c7b4285348449184fdc15b639c66cebe86245fba6",
+    "size_bytes": 15626
+  },
+  "squeez_generic_query": {
+    "text": "Select the smallest set of original log lines needed to understand the command outcome and preserve actionable diagnostic evidence for an unknown downstream task. Retain relevant errors, warnings, identifiers, locations, counts, and outcome summaries.",
+    "sha256": "82695cfd14788f24443f4662deb9d76ed70684ffa7420180acef794ae5c35653"
+  },
+  "pinned_repos": [
+    {
+      "repo": "pytest-dev/pytest",
+      "branch": "main",
+      "commit": "b252dc21da10c669486b2ace7b052a6b049b7e4b",
+      "role": "fresh30_source",
+      "target_samples": 6
+    },
+    {
+      "repo": "isaacs/node-glob",
+      "branch": "main",
+      "commit": "f051df4adf3f6e9855d812d77db10494e7dbaefe",
+      "role": "fresh30_source",
+      "target_samples": 6
+    },
+    {
+      "repo": "BurntSushi/ripgrep",
+      "branch": "master",
+      "commit": "496a9db8afade4e21334133af92fabff15f7cf4e",
+      "role": "fresh30_source",
+      "target_samples": 6
+    },
+    {
+      "repo": "curl/curl",
+      "branch": "master",
+      "commit": "8614f13ce32f25de58a7d523348060c6a9017d13",
+      "role": "fresh30_source",
+      "target_samples": 6
+    },
+    {
+      "repo": "KRLabsOrg/squeez",
+      "branch": "main",
+      "commit": "aa0bd37c4d32ade33f98e4b278801e4f139fbd9e",
+      "role": "external_comparator",
+      "target_samples": 0
+    }
+  ],
+  "frozen_artifacts": {
+    "verifier_version": "0.3.0",
+    "system_prompt_sha256": "2d1efa6ecfa0373b33b7803765eecf3c3637193b1592da3e43f8533e8c39cd7b",
+    "files": {
+      "compactor/facts.py": {
+        "sha256": "b1bb246ad98f118b12499e52604b511069ba6e9b89ece996c56eb3dca01bb529",
+        "size_bytes": 26554
+      },
+      "compactor/check.py": {
+        "sha256": "e969065ae5fad14569386c2f72f8c7e02a6ae3791305684b0930e40829bce69e",
+        "size_bytes": 19009
+      },
+      "compactor/rules.py": {
+        "sha256": "c09e2d1285b1dab18113db6e985915dbb712cbf73d764d94234610e9cd90fc7f",
+        "size_bytes": 13407
+      },
+      "compactor/prompts.py": {
+        "sha256": "02e57153bf3ad122fb6afd71309ae7a18dee1b201513c522d0b3b4fcaf254121",
+        "size_bytes": 3868
+      },
+      "compactor/backends.py": {
+        "sha256": "0fb72bfb2e53a558770b6182b3541fd8097c81c84ed77bf57bc6dc8c405b1798",
+        "size_bytes": 8622
+      },
+      "outputs/compactor-4b-gguf/Modelfile": {
+        "sha256": "ff6af35464f736bc0eefdd3315122a572cb6a60b17bfd0e3c684532698fa503c",
+        "size_bytes": 2026
+      },
+      "outputs/compactor-4b-v0.2-gguf/Modelfile": {
+        "sha256": "e43935c8a8090a1b6e0615b78e50f2b37d9c83d9ff9905f3f185f3b6600afd68",
+        "size_bytes": 3015
+      }
+    },
+    "training_datasets": {
+      "data/train.jsonl": {
+        "sha256": "e25b1338e59b5837beeb04cc38b0289ff1574c199870806c8de75bfa52d056c3",
+        "size_bytes": 5648284,
+        "source": "computed",
+        "matches_recorded": true
+      },
+      "data/train_v02.jsonl": {
+        "sha256": "a01b46786b513213063107f0ffd6b31d4c11459486dfb29ac2ab742fc7e95798",
+        "size_bytes": 8481339,
+        "source": "computed",
+        "matches_recorded": true
+      }
+    },
+    "gguf_sha256": {
+      "compactor-4b": {
+        "sha256": "d6a753a2723601275822a0b67159aa220ad31cba78d113f2d26291af5e72e29e",
+        "size_bytes": 2497286496,
+        "source": "HANDOFF.md#8.1"
+      },
+      "compactor-4b-v0.2": {
+        "sha256": "9bf43c400ab1927ba418d608ef0d4d1a52875c26e586af8d071ab719ed79353a",
+        "size_bytes": 2497286624,
+        "source": "HANDOFF.md#8.1"
+      }
+    }
+  },
+  "ollama_models": {
+    "compactor-4b:latest": {
+      "digest": "8f5af91cf494c0aa28dadbe54c56cbbd49851befbc0ce6c327b7fc6a02ecea5b",
+      "size": 2497288519,
+      "modified_at": "2026-12-27T16:36:13.1780751+08:00",
+      "details": {
+        "parent_model": "compactor-4b-q4_k_m.gguf",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "runner": "llamacpp"
+      }
+    },
+    "compactor-4b-v0.2:latest": {
+      "digest": "87e90714995fe8d8951dce1e77de9a0caef4ee3ea9634008a405a2607b57700a",
+      "size": 2497289656,
+      "modified_at": "2026-12-27T18:17:44.901219+08:00",
+      "details": {
+        "parent_model": "compactor-4b-v0.2-q4_k_m.gguf",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "runner": "llamacpp"
+      }
+    },
+    "qwen2.5-coder:14b": {
+      "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+      "size": 8988124298,
+      "modified_at": "2026-11-30T16:55:00.8624698+08:00",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "14.8B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 5120,
+        "runner": "ggml"
+      }
+    },
+    "qwen3:14b": {
+      "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "size": 9276198565,
+      "modified_at": "2026-11-30T13:58:25.0910036+08:00",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "14.8B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 40960,
+        "embedding_length": 5120,
+        "runner": "ggml"
+      }
+    }
+  },
+  "reader_config": {
+    "primary_reader": {
+      "model": "qwen2.5-coder:14b",
+      "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+      "family": "qwen2"
+    },
+    "secondary_reader": {
+      "model": "qwen3:14b",
+      "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "family": "qwen3",
+      "qwen3_disable_thinking": true
+    },
+    "temperature": 0,
+    "num_ctx": 8192,
+    "num_predict": 256,
+    "repeat_penalty": 1.0,
+    "qwen3_disable_thinking": true,
+    "blind_single_candidate": true,
+    "separate_q1_q2_contexts": true
+  },
+  "toolchain": {
+    "python": "Python 3.14.5",
+    "tiktoken": "0.14.0",
+    "uv": "uv 0.13.10 (e3e7c1eac 2026-11-24 x86_64-pc-windows-msvc)",
+    "git": "git version 2.56.0.windows.2",
+    "node": "v24.22.0",
+    "npm": "12.2.1",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "docker": "Docker version 29.9.1, build dfc520d",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "tar": "bsdtar 3.8.9 - libarchive 3.8.9 zlib/1.2.13.1-motley liblzma/5.8.3 bz2lib/1.0.8 libzstd/1.5.7 cng/2.0 libb2/bundled",
+    "curl": "curl 8.23.0 (Windows) libcurl/8.23.0 Schannel zlib/1.3.2 WinIDN WinLDAP"
+  }
+}

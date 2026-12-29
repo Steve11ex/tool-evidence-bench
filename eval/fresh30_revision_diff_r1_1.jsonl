@@ -1,0 +1,30 @@
+{"r1_id": "fresh-r1-001", "r1_1_id": null, "scenario_id": "curl-git-status-clean", "disposition": "removed_trivial", "reason": "A2: single-line 6-tok bare git status excluded from main cohort"}
+{"r1_id": "fresh-r1-002", "r1_1_id": "fresh-r1_1-003", "scenario_id": "rg-quoted-payload", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-003", "r1_1_id": "fresh-r1_1-010", "scenario_id": "pytest-rg-quoted-ignore", "disposition": "retained_rebinned", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-004", "r1_1_id": null, "scenario_id": "pytest-link-resolve-pass", "disposition": "replaced_by_solver", "reason": "Replaced under uniform R1.1 solver constraints (A1-A4)"}
+{"r1_id": "fresh-r1-005", "r1_1_id": "fresh-r1_1-005", "scenario_id": "local-curl-webhook-u1", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-006", "r1_1_id": "fresh-r1_1-006", "scenario_id": "curl-git-status-conflict", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-007", "r1_1_id": null, "scenario_id": "rg-test-matcher", "disposition": "replaced_by_solver", "reason": "Replaced under uniform R1.1 solver constraints (A1-A4)"}
+{"r1_id": "fresh-r1-008", "r1_1_id": "fresh-r1_1-007", "scenario_id": "pytest-compat-pass", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-009", "r1_1_id": null, "scenario_id": "curl-git-diff-40-25", "disposition": "replaced_by_solver", "reason": "Replaced under uniform R1.1 solver constraints (A1-A4)"}
+{"r1_id": "fresh-r1-010", "r1_1_id": null, "scenario_id": "curl-grep-retry-after", "disposition": "replaced_by_solver", "reason": "Replaced under uniform R1.1 solver constraints (A1-A4)"}
+{"r1_id": "fresh-r1-011", "r1_1_id": null, "scenario_id": "ng-oxlint-pattern-unix-warn", "disposition": "removed_duplicate_diag", "reason": "A1: L2.5 caught 12/12 overlap with src/pattern.ts+src/glob.ts"}
+{"r1_id": "fresh-r1-012", "r1_1_id": "fresh-r1_1-012", "scenario_id": "pytest-tmpdir-skips", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-013", "r1_1_id": "fresh-r1_1-013", "scenario_id": "rg-matcher-start-sig", "disposition": "upgraded_mutation_proof", "reason": "Retained with real git diff patch_sha256 + clean baseline proof (A6)"}
+{"r1_id": "fresh-r1-014", "r1_1_id": null, "scenario_id": "local-curl-429-clean", "disposition": "replaced_by_solver", "reason": "Replaced under uniform R1.1 solver constraints (A1-A4)"}
+{"r1_id": "fresh-r1-015", "r1_1_id": "fresh-r1_1-015", "scenario_id": "local-curl-redirect", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-016", "r1_1_id": "fresh-r1_1-009", "scenario_id": "curl-rg-fixture-ignore", "disposition": "retained_rebinned", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-017", "r1_1_id": "fresh-r1_1-028", "scenario_id": "rg-clippy-globset-short-warn", "disposition": "retained_rebinned", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-018", "r1_1_id": "fresh-r1_1-017", "scenario_id": "local-curl-retry-503", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-019", "r1_1_id": "fresh-r1_1-019", "scenario_id": "ng-pattern-globstring-sig", "disposition": "upgraded_mutation_proof", "reason": "Retained with real git diff patch_sha256 + clean baseline proof (A6)"}
+{"r1_id": "fresh-r1-020", "r1_1_id": "fresh-r1_1-020", "scenario_id": "pytest-expr-negation", "disposition": "upgraded_mutation_proof", "reason": "Retained with real git diff patch_sha256 + clean baseline proof (A6)"}
+{"r1_id": "fresh-r1-021", "r1_1_id": "fresh-r1_1-021", "scenario_id": "local-ffmpeg-showinfo", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-022", "r1_1_id": "fresh-r1_1-022", "scenario_id": "ng-npm-ls-1", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-023", "r1_1_id": "fresh-r1_1-018", "scenario_id": "local-ffmpeg-partial-decode", "disposition": "retained_rebinned", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-024", "r1_1_id": "fresh-r1_1-024", "scenario_id": "pytest-monkeypatch-skips", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-025", "r1_1_id": "fresh-r1_1-025", "scenario_id": "rg-clippy-cli-fail", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-026", "r1_1_id": null, "scenario_id": "ng-oxlint-pedantic-proc-fail", "disposition": "replaced_by_solver", "reason": "Replaced under uniform R1.1 solver constraints (A1-A4)"}
+{"r1_id": "fresh-r1-027", "r1_1_id": "fresh-r1_1-027", "scenario_id": "curl-git-log-12", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-028", "r1_1_id": null, "scenario_id": "rg-clippy-regex-warn", "disposition": "replaced_by_solver", "reason": "Replaced under uniform R1.1 solver constraints (A1-A4)"}
+{"r1_id": "fresh-r1-029", "r1_1_id": "fresh-r1_1-030", "scenario_id": "ng-oxlint-pedantic-pat-glob-fail", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}
+{"r1_id": "fresh-r1-030", "r1_1_id": "fresh-r1_1-029", "scenario_id": "ng-oxlint-pedantic-ignore-fail", "disposition": "retained", "reason": "Retained under R1.1 with sanitized argv and tightened evidence_lines"}

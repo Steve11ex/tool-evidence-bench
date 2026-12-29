@@ -1,0 +1,29 @@
+# Python caches and packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+
+# Large model weights and binaries
+*.gguf
+*.bin
+*.safetensors
+
+# Temporary upload bundles and raw capture workspaces
+colab_upload/
+eval/repos/
+eval/work/
+eval/raw_captures/
+release/
+tmp/
+
+# OS metadata
+.DS_Store
+Thumbs.db

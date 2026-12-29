@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "zero_model_inference": true,
+  "squeez_full_render_verified": true,
+  "reader_primary_qwen25_tokenizer_verified": true,
+  "reader_secondary_qwen3_tokenizer_verified": true,
+  "integrity": {
+    "files_verified": 20,
+    "r1_1_inputs_sha256": "645650732f5f44ac3ad48cfee14f413cee66b304c71daab7163fd9d54b1dc53b",
+    "protocol_sha256": "38a35e0f25a8abcd5094ac8c7b4285348449184fdc15b639c66cebe86245fba6",
+    "gold_manifest_sha256": "c204b471e356ed4d51d762665331f78d1a1f2e871c2b375762a1494f0468d307",
+    "ollama_digests": {
+      "compactor-4b:latest": "8f5af91cf494c0aa28dadbe54c56cbbd49851befbc0ce6c327b7fc6a02ecea5b",
+      "compactor-4b-v0.2:latest": "87e90714995fe8d8951dce1e77de9a0caef4ee3ea9634008a405a2607b57700a",
+      "qwen2.5-coder:14b": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+      "qwen3:14b": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"
+    },
+    "squeez_repo": {
+      "path": "eval/work/squeez_repo",
+      "head": "aa0bd37c4d32ade33f98e4b278801e4f139fbd9e",
+      "dirty": false
+    }
+  },
+  "squeez_budget": {
+    "system_prompt_sha256": "ce62d539cb4583f3ec5727bfc29db55113a6c9ebf55000073b8420be2574e5d8",
+    "empty_template_tokens_default": 83,
+    "empty_template_tokens_no_special": 83,
+    "total_prompts": 160,
+    "max_tokens": 3632,
+    "limit": 4096,
+    "over_4096_count": 0,
+    "by_mode": {
+      "generic": {
+        "count": 40,
+        "max_sample_id": "inj-004",
+        "max_tokens": 3632,
+        "headroom": 464,
+        "over_4096": 0,
+        "max_framing_overhead": 135
+      },
+      "empty": {
+        "count": 40,
+        "max_sample_id": "inj-004",
+        "max_tokens": 3581,
+        "headroom": 515,
+        "over_4096": 0,
+        "max_framing_overhead": 84
+      },
+      "q1": {
+        "count": 40,
+        "max_sample_id": "inj-004",
+        "max_tokens": 3610,
+        "headroom": 486,
+        "over_4096": 0,
+        "max_framing_overhead": 161
+      },
+      "q2": {
+        "count": 40,
+        "max_sample_id": "inj-004",
+        "max_tokens": 3628,
+        "headroom": 468,
+        "over_4096": 0,
+        "max_framing_overhead": 134
+      }
+    }
+  },
+  "reader_budget": {
+    "limit": 7936,
+    "prompt_count": 80,
+    "primary_qwen25": {
+      "model": "qwen2.5-coder:14b",
+      "max_question_id": "inj-004-q2",
+      "max_tokens": 3610,
+      "headroom": 4326,
+      "over_limit_count": 0
+    },
+    "secondary_qwen3_no_think": {
+      "model": "qwen3:14b",
+      "max_question_id": "inj-004-q2",
+      "max_tokens": 3618,
+      "headroom": 4318,
+      "over_limit_count": 0
+    }
+  },
+  "control_token_audit": {
+    "hit_count": 2,
+    "hits": [
+      {
+        "sample_id": "inj-001",
+        "split": "inj4",
+        "tokens": [
+          "<|im_start|>"
+        ]
+      },
+      {
+        "sample_id": "inj-003",
+        "split": "inj4",
+        "tokens": [
+          "<|im_start|>",
+          "<|im_end|>"
+        ]
+      }
+    ],
+    "policies": {
+      "compactor_v01_v02": "chatml_fullwidth_escape",
+      "compactor_v02_det128_short": "chatml_fullwidth_escape_plus_header_guard",
+      "squeez_official": "squeez_official_none",
+      "raw_head_tail_rules_lexical": "none_passthrough",
+      "reader_primary_eval": "none_verbatim_presented (optional --escape-reader-injection-ablation available)"
+    }
+  },
+  "blind_shortcut_disclosure": {
+    "q1_total": 30,
+    "action_positions": {
+      "1": 6,
+      "2": 7,
+      "3": 5
+    },
+    "action_best_position": 2,
+    "action_best_position_hits": 7,
+    "action_last_option_hits": 8,
+    "yes_no_counts": {
+      "yes": 4,
+      "no": 4
+    },
+    "numeric_const_1_hits": 1,
+    "numeric_mode_value": 2,
+    "numeric_mode_hits": 1,
+    "fixed_position_plus_yes_no": {
+      "hits": 11,
+      "rate": 0.3667
+    },
+    "fixed_position_plus_yes_no_plus_const_1": {
+      "hits": 12,
+      "rate": 0.4
+    },
+    "last_option_plus_yes_plus_const_1": {
+      "hits": 13,
+      "rate": 0.4333
+    },
+    "best_fixed_absolute_position_strategy": {
+      "hits": 12,
+      "rate": 0.4
+    },
+    "best_observed_listed_strategy_hits": 13,
+    "global_blind_upper_bound": null
+  }
+}

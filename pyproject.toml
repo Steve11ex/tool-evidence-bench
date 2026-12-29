@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compactor-bench"
+version = "0.1.0"
+description = "Specialized tool-output compaction model pipeline, pluggable verification SDK, and Critical-Fact Recall Benchmark."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+tokens = ["tiktoken>=0.7.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+compactor-eval = "eval.run_eval:main"
+compactor-pipe = "compactor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["compactor*", "eval*"]

@@ -1,0 +1,3 @@
+# Canonical LF line endings for reproducible benchmark reports
+eval/reports/day9-r1/* text eol=lf
+examples/*.jsonl text eol=lf

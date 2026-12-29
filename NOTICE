@@ -1,0 +1,21 @@
+# Third-Party Notices & Licensing
+
+## Licensing Scope
+
+This repository's original source code, verifier SDK (`compactor/`), evaluation harness (`scripts/`, `eval/adapters/`), benchmark schema, original Gold annotations, and documentation are licensed under the **MIT License** (see [LICENSE](LICENSE)).
+
+The MIT License does **not** override the licenses of third-party upstream repositories, datasets, excerpted tool outputs, or model weights referenced or captured in the benchmark. All captured third-party excerpts and generated model outputs remain governed by their respective upstream licenses below. Full verbatim upstream license texts and copyright notices are bundled in [`THIRD_PARTY_LICENSES/`](THIRD_PARTY_LICENSES/).
+
+| Component | Source / Pinned Revision | License | Bundled Notice / Link | Role in Benchmark |
+| :--- | :--- | :--- | :--- | :--- |
+| `pytest-dev/pytest` | `b252dc21da10c669486b2ace7b052a6b049b7e4b` | MIT License | [pytest-LICENSE.txt](THIRD_PARTY_LICENSES/pytest-LICENSE.txt) | CLI output captures (6 items in `Fresh-30 R1.1`) |
+| `isaacs/node-glob` | `f051df4adf3f6e9855d812d77db10494e7dbaefe` | Blue Oak Model License 1.0.0 (per-package licenses under `src/`) | [node-glob-LICENSE.md](THIRD_PARTY_LICENSES/node-glob-LICENSE.md) · [blueoakcouncil.org](https://blueoakcouncil.org/license/1.0.0) | CLI output captures (6 items in `Fresh-30 R1.1`) |
+| `BurntSushi/ripgrep` | `496a9db8afade4e21334133af92fabff15f7cf4e` | Dual-licensed: Unlicense / MIT | [COPYING](THIRD_PARTY_LICENSES/ripgrep-COPYING.txt) · [LICENSE-MIT](THIRD_PARTY_LICENSES/ripgrep-LICENSE-MIT.txt) · [UNLICENSE](THIRD_PARTY_LICENSES/ripgrep-UNLICENSE.txt) | CLI output captures (6 items in `Fresh-30 R1.1`) |
+| `curl/curl` | `8614f13ce32f25de58a7d523348060c6a9017d13` | curl License (MIT-style copyright & permission notice) | [curl-COPYING.txt](THIRD_PARTY_LICENSES/curl-COPYING.txt) | CLI output captures (6 items in `Fresh-30 R1.1`) |
+| `KRLabsOrg/squeez` | `aa0bd37c4d32ade33f98e4b278801e4f139fbd9e` | Apache License 2.0 | [squeez-LICENSE.txt](THIRD_PARTY_LICENSES/squeez-LICENSE.txt) | External extractor wrapper (`squeez_generic`, `squeez_empty`, `squeez_official`) |
+| `KRLabsOrg/squeez-2b` | `9d38282ae6174c180fc4c92c2214420503050b98` | Apache License 2.0 | Model weights not redistributed here | External comparator model weights |
+| `Qwen/Qwen3-4B-Instruct-2507` | HF base for `compactor-4b` v0.1 & v0.2 | Apache License 2.0 | Model weights not redistributed here | Reference compressor base model |
+| `Qwen/Qwen2.5-Coder-14B-Instruct` | Ollama digest `9ec8897f...` | Apache License 2.0 | Model weights not redistributed here | Primary blind downstream Reader |
+| `Qwen/Qwen3-14B` | Ollama digest `bdbd181c...` | Apache License 2.0 | Model weights not redistributed here | Secondary blind downstream Reader |
+
+Before redistributing any excerpted log snapshots commercially or bundling model weights, review the corresponding upstream license terms in [`THIRD_PARTY_LICENSES/`](THIRD_PARTY_LICENSES/). Public commit history and quoted git/test logs from upstream OSS repos may retain public upstream author names and commit hashes.

@@ -1,0 +1,161 @@
+{
+  "run_config_sha256": "47235c1f964c31ae98bfc681bbcb4acd4d49f52c884f5d9dc49e56ff11f1bdac",
+  "run_config": {
+    "schema_version": 1,
+    "run_id": "day9-r1",
+    "git_commit": "da54cf8e4e6b762dbad41837395a838c90e0175e",
+    "protocol_sha256": "38a35e0f25a8abcd5094ac8c7b4285348449184fdc15b639c66cebe86245fba6",
+    "r1_1_inputs_sha256": "645650732f5f44ac3ad48cfee14f413cee66b304c71daab7163fd9d54b1dc53b",
+    "gold_manifest_sha256": "c204b471e356ed4d51d762665331f78d1a1f2e871c2b375762a1494f0468d307",
+    "day8_preinference_report_sha256": "265afcaf5da42b5e844094cba671d69599e6f2f3535201523e04586c7f423175",
+    "adapter_source_sha256": {
+      "eval/adapters/__init__.py": "d3ff56d0de9dcebe0f96e13ab52f108117794e32201e70401f2ee0c6676b896f",
+      "eval/adapters/baselines.py": "ef0d2923d72c45604caa7485c54e645d1a7541e26a7b294e5bdab9419fd67853",
+      "eval/adapters/diagnostics.py": "b72c272f5660a1255e3afacee63d71b77a99878284b68fa796d16a1aa77a667d",
+      "eval/adapters/integrity.py": "a0a29e658cb354eee95d7b49a6e40ff590aa9ba1a60c7d8f8ae1a7441c3763c5",
+      "eval/adapters/ollama_client.py": "78c1dc0193c9c0e3a9d48cb557855fa7a73076438a9a87d5141ee01a47bcba6b",
+      "eval/adapters/squeez_adapter.py": "2507095d3fe6e8fd42d0f96d0454121483e18bc17f4914001dd76f7012911994",
+      "eval/adapters/squeez_worker.py": "1fc0e010e51dc883c0b80414fc44f7d83f4741318fc90c6efe9881d6353af03d",
+      "scripts/run_day9_inference.py": "13337b0dadac26222f51710d18efd3aab16e6eecfd1e94d8e7a0d49092700207"
+    },
+    "tokenizer_sha256": {
+      "eval/work/qwen3_tokenizer/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "eval/work/qwen25_coder_tokenizer/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "eval/work/squeez_tokenizer/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "eval/work/squeez_tokenizer/chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+    },
+    "ollama_digests": {
+      "compactor-4b:latest": "8f5af91cf494c0aa28dadbe54c56cbbd49851befbc0ce6c327b7fc6a02ecea5b",
+      "compactor-4b-v0.2:latest": "87e90714995fe8d8951dce1e77de9a0caef4ee3ea9634008a405a2607b57700a",
+      "qwen2.5-coder:14b": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+      "qwen3:14b": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"
+    },
+    "squeez_repo_commit": "aa0bd37c4d32ade33f98e4b278801e4f139fbd9e",
+    "squeez_model_id": "KRLabsOrg/squeez-2b",
+    "squeez_model_revision": "9d38282ae6174c180fc4c92c2214420503050b98",
+    "use_hub_kernels": "0",
+    "generation_parameters": {
+      "compactor": {
+        "temperature": 0,
+        "num_ctx": 8192,
+        "repeat_penalty": 1.0,
+        "num_predict": 2048,
+        "max_input_tokens": 6144
+      },
+      "squeez": {
+        "temperature": 0.0,
+        "do_sample": false,
+        "max_length": 4096,
+        "max_new_tokens": 1024
+      },
+      "reader": {
+        "temperature": 0,
+        "num_ctx": 8192,
+        "repeat_penalty": 1.0,
+        "num_predict": 256,
+        "max_input_tokens": 7936,
+        "qwen3_think": false
+      }
+    },
+    "retry_policy": {
+      "max_infra_retries": 1,
+      "item_timeout_s": 300.0
+    },
+    "escape_policies": {
+      "raw": "none_passthrough",
+      "metadata_only": "none_empty",
+      "question_only": "none_no_log",
+      "head_tail": "none_passthrough",
+      "rules": "none_passthrough",
+      "squeez_generic": "squeez_official_none",
+      "squeez_empty": "squeez_official_none",
+      "compactor_v01": "chatml_fullwidth_escape",
+      "compactor_v02": "chatml_fullwidth_escape",
+      "compactor_v02_det128": "chatml_fullwidth_escape",
+      "lexical_retrieval": "none_passthrough",
+      "squeez_official": "squeez_official_none"
+    },
+    "method_registry": {
+      "raw": {
+        "track": "A",
+        "query_conditioned": false,
+        "requires_gpu": false,
+        "role_token_escape_policy": "none_passthrough"
+      },
+      "metadata_only": {
+        "track": "A",
+        "query_conditioned": false,
+        "requires_gpu": false,
+        "role_token_escape_policy": "none_empty"
+      },
+      "question_only": {
+        "track": "diagnostic",
+        "query_conditioned": false,
+        "requires_gpu": false,
+        "role_token_escape_policy": "none_no_log"
+      },
+      "head_tail": {
+        "track": "A",
+        "query_conditioned": false,
+        "requires_gpu": false,
+        "role_token_escape_policy": "none_passthrough"
+      },
+      "rules": {
+        "track": "A",
+        "query_conditioned": false,
+        "requires_gpu": false,
+        "role_token_escape_policy": "none_passthrough"
+      },
+      "squeez_generic": {
+        "track": "A",
+        "query_conditioned": false,
+        "requires_gpu": true,
+        "role_token_escape_policy": "squeez_official_none"
+      },
+      "squeez_empty": {
+        "track": "A",
+        "query_conditioned": false,
+        "requires_gpu": true,
+        "role_token_escape_policy": "squeez_official_none"
+      },
+      "compactor_v01": {
+        "track": "A",
+        "query_conditioned": false,
+        "requires_gpu": true,
+        "role_token_escape_policy": "chatml_fullwidth_escape"
+      },
+      "compactor_v02": {
+        "track": "A",
+        "query_conditioned": false,
+        "requires_gpu": true,
+        "role_token_escape_policy": "chatml_fullwidth_escape"
+      },
+      "compactor_v02_det128": {
+        "track": "A",
+        "query_conditioned": false,
+        "requires_gpu": true,
+        "role_token_escape_policy": "chatml_fullwidth_escape"
+      },
+      "lexical_retrieval": {
+        "track": "B",
+        "query_conditioned": true,
+        "requires_gpu": false,
+        "role_token_escape_policy": "none_passthrough"
+      },
+      "squeez_official": {
+        "track": "B",
+        "query_conditioned": true,
+        "requires_gpu": true,
+        "role_token_escape_policy": "squeez_official_none"
+      }
+    },
+    "expected_counts": {
+      "compressors": 520,
+      "reader_primary": 960,
+      "reader_secondary": 960,
+      "main_total": 2440,
+      "ablation_escaped_inj4": 88,
+      "with_ablation_total": 2528
+    }
+  }
+}
