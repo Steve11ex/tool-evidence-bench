@@ -1,7 +1,7 @@
 {
   "package": "tool-evidence-bench",
   "version": "v1.0-rc1",
-  "built_at_utc": "2026-12-29T00:54:01.674772+00:00",
+  "built_at_utc": "2026-12-29T01:09:16.368427+00:00",
   "release_adaptations": [
     {
       "path": "outputs/compactor-4b-gguf/Modelfile",
@@ -34,15 +34,15 @@
       ]
     }
   ],
-  "snapshot_file_count": 208,
+  "snapshot_file_count": 211,
   "snapshot_file_count_note": "payload files only; final deliverable includes +1 RELEASE_VERIFICATION.json",
-  "snapshot_total_bytes": 9541491,
+  "snapshot_total_bytes": 9581527,
   "cache_files_found": 0,
   "cache_artifacts": [],
   "privacy_hits": 0,
   "privacy_scan": {
     "scan_mode": "byte_level_all_files_utf8_and_utf16le",
-    "files_scanned": 208,
+    "files_scanned": 211,
     "privacy_hits": 0,
     "hits": [],
     "allowlisted_non_pii_rules_or_fixtures": 13,
@@ -152,13 +152,19 @@
     "return_code": 0,
     "readme_quickstart_passed": true
   },
+  "byoc_demo_passed": true,
+  "byoc_demo": {
+    "command": "python -B scripts/eval_custom.py --py-func scripts.eval_custom:demo_rules_compressor --name demo-rules --fail-below-recall 0.90 --max-ungrounded 0",
+    "return_code": 0,
+    "byoc_demo_passed": true
+  },
   "unit_tests_passed": true,
   "unit_tests": {
     "command": "python -B -m unittest discover -s tests -q",
     "return_code": 0,
     "unit_tests_passed": true,
     "summary": [
-      "Ran 49 tests in 4.917s",
+      "Ran 54 tests in 8.197s",
       "",
       "OK (skipped=2)"
     ]

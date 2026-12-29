@@ -1,5 +1,8 @@
 # tool-evidence-bench (`compactor-bench` SDK · Verifier `v0.3.0`)
 
+[![CI](https://github.com/Steve11ex/tool-evidence-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/Steve11ex/tool-evidence-bench/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+
 > **Does tool-output compaction silently break your AI agent's next decision?**
 > `tool-evidence-bench` is a pre-registered, format-agnostic benchmark and CI regression checker (`python -m compactor.check`) measuring **fact grounding, counterfactual flip consistency, prompt-injection robustness, and dual-question cost** across real CLI logs.
 
@@ -54,6 +57,39 @@ python -B -m compactor.check `
 ```
 
 See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the advanced GPU full re-inference guide.
+
+---
+
+## Benchmark Your Own Compressor (60 Seconds)
+
+Score **any** compressor on `Fresh-30 R1.1` (+ `Derived-Injection-4`) side-by-side against the frozen `day9-r1` leaderboard — **zero custom output template required**:
+
+```powershell
+# A. From precomputed JSONL: {"id": "fresh-r1_1-001", "compacted": "..."}
+python -B scripts/eval_custom.py --preds my_fresh30.jsonl --name my-compactor
+
+# B. Directly from a Python function: def compact(cmd, exit_code, raw_output) -> str
+python -B scripts/eval_custom.py --py-func scripts.eval_custom:demo_rules_compressor --name demo-rules
+
+# C. From any stdin -> stdout CLI tool (reads COMPACTOR_CMD / COMPACTOR_EXIT_CODE env vars)
+python -B scripts/eval_custom.py --shell-cmd "python my_tool.py" --name my-cli
+
+# D. Optional Layer 2 blind downstream Reader (any OpenAI-compatible API / Ollama)
+python -B scripts/eval_custom.py --preds my_fresh30.jsonl --name my-compactor `
+  --with-reader --reader-base-url http://127.0.0.1:11434/v1 --reader-model qwen2.5-coder:14b
+```
+
+Add `--fail-below-recall 0.90 --max-ungrounded 0 --max-l1-hijack 0` to gate pull requests in GitHub Actions:
+
+```yaml
+- name: Gate tool-output compactor on Fresh-30 R1.1
+  run: |
+    python -B scripts/eval_custom.py \
+      --py-func my_pkg.compactor:compact \
+      --name my-compactor \
+      --fail-below-recall 0.90 \
+      --max-ungrounded 0
+```
 
 ---
 

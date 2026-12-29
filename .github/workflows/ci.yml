@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install tiktoken
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "tiktoken>=0.7.0"
+
+      - name: Run unit tests
+        run: python -B -m unittest discover -s tests -q
+
+      - name: Verify exact canonical LF report reproduction
+        run: |
+          python -B scripts/evaluate_day10.py --run-id day9-r1 --verify-mode release --out-dir eval/reports/day9-r1-repro
+          python -B -c "
+          import hashlib, pathlib
+          for name in ('day10_summary.json', 'day10_report.md', 'day10_failure_bank.json', 'day10_failure_bank.md'):
+              a = hashlib.sha256((pathlib.Path('eval/reports/day9-r1') / name).read_bytes()).hexdigest()
+              b = hashlib.sha256((pathlib.Path('eval/reports/day9-r1-repro') / name).read_bytes()).hexdigest()
+              assert a == b, f'Hash mismatch on {name}: {a} != {b}'
+          print('Exact canonical LF hash match: 4/4')
+          "
+
+      - name: Run compactor.check CI regression example
+        run: |
+          python -B -m compactor.check \
+            --dataset data/eval_ood.jsonl \
+            --baseline examples/ood_head_tail.jsonl \
+            --candidate examples/ood_rules.jsonl \
+            --contract-mode agnostic \
+            --fail-on-regression
+
+      - name: Run BYOC Fresh-30 evaluator smoke test
+        run: |
+          python -B scripts/eval_custom.py \
+            --py-func scripts.eval_custom:demo_rules_compressor \
+            --name demo-rules \
+            --fail-below-recall 0.90 \
+            --max-ungrounded 0
