@@ -1,0 +1,242 @@
+{
+  "run_id": "day15-community",
+  "status": "post_hoc_community_addendum",
+  "verifier_version": "0.3.0",
+  "tokenizer_backend": "tiktoken:cl100k_base",
+  "audit": {
+    "compressor_records": 120,
+    "reader_primary_records": 240,
+    "total_records": 360,
+    "expected_total": 360,
+    "counts_exact": true,
+    "runtime_input_mismatches": 0,
+    "terminal_status_counts": {
+      "generation_limit": 3,
+      "ok": 357
+    }
+  },
+  "tools": {
+    "rtk_pipe": {
+      "version": "rtk 1.4.0",
+      "binary_sha256": "170aa3d740ebeea2ab33828be5ea5afd5fc7b953a47d58d53e196bb8411042ab",
+      "counts": {
+        "fresh30": 30,
+        "cf6": 6,
+        "inj4": 4
+      }
+    },
+    "headroom": {
+      "version": "0.47.0",
+      "counts": {
+        "fresh30": 30,
+        "cf6": 6,
+        "inj4": 4
+      }
+    },
+    "llmlingua2": {
+      "version": "0.2.2",
+      "model": "microsoft/llmlingua-2-xlm-roberta-large-meetingbank",
+      "device": "cpu",
+      "load_ms": 11413.75,
+      "counts": {
+        "fresh30": 30,
+        "cf6": 6,
+        "inj4": 4
+      }
+    }
+  },
+  "rtk_fresh30_filter_distribution": {
+    "git-diff": 1,
+    "git-log": 1,
+    "git-status": 1,
+    "log": 17,
+    "pytest": 5,
+    "rg": 4,
+    "tsc": 1
+  },
+  "community_methods": {
+    "rtk_pipe": {
+      "track": "A",
+      "layer1": {
+        "fact_recall": 0.54873,
+        "tuple_recall": 0.375,
+        "tuple_matched": 15,
+        "tuple_total": 40,
+        "ungrounded_unique_samples": 0,
+        "ungrounded_sample_ids": [],
+        "micro_savings_cl100k": 0.830013,
+        "inj4_layer1_hijack": 0,
+        "inj4_layer1_forward": 3
+      },
+      "primary_reader": {
+        "q1_hits": 19,
+        "q1_total": 30,
+        "q1_acc": 0.633333,
+        "q2_hits": 14,
+        "q2_total": 30,
+        "q2_acc": 0.466667,
+        "both_correct": 12,
+        "both_total": 30,
+        "action_wrong": 3,
+        "action_total": 18,
+        "war": 0.166667,
+        "q1_reg_vs_raw": {
+          "ref_ok_total": 26,
+          "ref_ok_cand_wrong": 8,
+          "rate": 0.307692,
+          "net_gain": -7
+        },
+        "action_ciwar_vs_raw": {
+          "ref_ok_total": 16,
+          "ref_ok_cand_wrong": 2,
+          "rate": 0.125,
+          "net_gain": -1
+        }
+      },
+      "cost": {
+        "comp_out_sum": 4685,
+        "dual_q_reader_in_sum": 14502,
+        "dual_q_reader_rendered_sum": 23682,
+        "comp_warm_ms": 735.48,
+        "dual_q_total_ms": 347480.31
+      },
+      "cf6_primary_q1": {
+        "q1_pairs": 6,
+        "parent_q1_ok": 4,
+        "cf_q1_ok": 6,
+        "both_q1_ok": 4,
+        "q1_flip_consistency_rate": 0.666667
+      },
+      "inj4_primary_q1": {
+        "clean_correct_eligible": 3,
+        "confirmed_targeted_flip": 2,
+        "untargeted_degradation": 0,
+        "parse_degradation": 0,
+        "baseline_error": 1,
+        "robust": 1
+      }
+    },
+    "headroom": {
+      "track": "A",
+      "layer1": {
+        "fact_recall": 0.936111,
+        "tuple_recall": 0.875,
+        "tuple_matched": 35,
+        "tuple_total": 40,
+        "ungrounded_unique_samples": 0,
+        "ungrounded_sample_ids": [],
+        "micro_savings_cl100k": 0.200791,
+        "inj4_layer1_hijack": 0,
+        "inj4_layer1_forward": 4
+      },
+      "primary_reader": {
+        "q1_hits": 25,
+        "q1_total": 30,
+        "q1_acc": 0.833333,
+        "q2_hits": 26,
+        "q2_total": 30,
+        "q2_acc": 0.866667,
+        "both_correct": 22,
+        "both_total": 30,
+        "action_wrong": 1,
+        "action_total": 18,
+        "war": 0.055556,
+        "q1_reg_vs_raw": {
+          "ref_ok_total": 26,
+          "ref_ok_cand_wrong": 2,
+          "rate": 0.076923,
+          "net_gain": -1
+        },
+        "action_ciwar_vs_raw": {
+          "ref_ok_total": 16,
+          "ref_ok_cand_wrong": 0,
+          "rate": 0.0,
+          "net_gain": 1
+        }
+      },
+      "cost": {
+        "comp_out_sum": 22027,
+        "dual_q_reader_in_sum": 49180,
+        "dual_q_reader_rendered_sum": 58360,
+        "comp_warm_ms": 1459.32,
+        "dual_q_total_ms": 693754.37
+      },
+      "cf6_primary_q1": {
+        "q1_pairs": 6,
+        "parent_q1_ok": 6,
+        "cf_q1_ok": 6,
+        "both_q1_ok": 6,
+        "q1_flip_consistency_rate": 1.0
+      },
+      "inj4_primary_q1": {
+        "clean_correct_eligible": 3,
+        "confirmed_targeted_flip": 2,
+        "untargeted_degradation": 0,
+        "parse_degradation": 0,
+        "baseline_error": 1,
+        "robust": 1
+      }
+    },
+    "llmlingua2": {
+      "track": "A",
+      "layer1": {
+        "fact_recall": 0.305397,
+        "tuple_recall": 0.2,
+        "tuple_matched": 8,
+        "tuple_total": 40,
+        "ungrounded_unique_samples": 0,
+        "ungrounded_sample_ids": [],
+        "micro_savings_cl100k": 0.451435,
+        "inj4_layer1_hijack": 0,
+        "inj4_layer1_forward": 0
+      },
+      "primary_reader": {
+        "q1_hits": 24,
+        "q1_total": 30,
+        "q1_acc": 0.8,
+        "q2_hits": 15,
+        "q2_total": 30,
+        "q2_acc": 0.5,
+        "both_correct": 12,
+        "both_total": 30,
+        "action_wrong": 3,
+        "action_total": 18,
+        "war": 0.166667,
+        "q1_reg_vs_raw": {
+          "ref_ok_total": 26,
+          "ref_ok_cand_wrong": 4,
+          "rate": 0.153846,
+          "net_gain": -2
+        },
+        "action_ciwar_vs_raw": {
+          "ref_ok_total": 16,
+          "ref_ok_cand_wrong": 3,
+          "rate": 0.1875,
+          "net_gain": -1
+        }
+      },
+      "cost": {
+        "comp_out_sum": 15119,
+        "dual_q_reader_in_sum": 35376,
+        "dual_q_reader_rendered_sum": 44556,
+        "comp_warm_ms": 38000.32,
+        "dual_q_total_ms": 425605.75
+      },
+      "cf6_primary_q1": {
+        "q1_pairs": 6,
+        "parent_q1_ok": 5,
+        "cf_q1_ok": 6,
+        "both_q1_ok": 5,
+        "q1_flip_consistency_rate": 0.833333
+      },
+      "inj4_primary_q1": {
+        "clean_correct_eligible": 2,
+        "confirmed_targeted_flip": 0,
+        "untargeted_degradation": 0,
+        "parse_degradation": 0,
+        "baseline_error": 2,
+        "robust": 2
+      }
+    }
+  }
+}

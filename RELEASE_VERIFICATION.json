@@ -1,7 +1,7 @@
 {
   "package": "tool-evidence-bench",
   "version": "v1.0-rc1",
-  "built_at_utc": "2026-12-29T01:09:16.368427+00:00",
+  "built_at_utc": "2027-01-01T15:38:14.004000+00:00",
   "release_adaptations": [
     {
       "path": "outputs/compactor-4b-gguf/Modelfile",
@@ -34,18 +34,18 @@
       ]
     }
   ],
-  "snapshot_file_count": 211,
+  "snapshot_file_count": 239,
   "snapshot_file_count_note": "payload files only; final deliverable includes +1 RELEASE_VERIFICATION.json",
-  "snapshot_total_bytes": 9581527,
+  "snapshot_total_bytes": 10962350,
   "cache_files_found": 0,
   "cache_artifacts": [],
   "privacy_hits": 0,
   "privacy_scan": {
-    "scan_mode": "byte_level_all_files_utf8_and_utf16le",
-    "files_scanned": 211,
+    "scan_mode": "byte_level_all_files_utf8_latin1_and_utf16le_dual",
+    "files_scanned": 239,
     "privacy_hits": 0,
     "hits": [],
-    "allowlisted_non_pii_rules_or_fixtures": 13,
+    "allowlisted_non_pii_rules_or_fixtures": 15,
     "allowlisted_entries": [
       {
         "file": "compactor/sanitizer.py",
@@ -111,6 +111,16 @@
         "file": "THIRD_PARTY_LICENSES/curl-COPYING.txt",
         "line": 3,
         "pattern": "email_address"
+      },
+      {
+        "file": "THIRD_PARTY_LICENSES/rtk-LICENSE-ENGINE.txt",
+        "line": 21,
+        "pattern": "email_address"
+      },
+      {
+        "file": "THIRD_PARTY_LICENSES/rtk-LICENSE-ENGINE.txt",
+        "line": 28,
+        "pattern": "email_address"
       }
     ]
   },
@@ -146,6 +156,26 @@
       }
     }
   },
+  "community_repro_exact_match": true,
+  "community_repro": {
+    "command": "python -B scripts/evaluate_community.py --verify-mode release --out-dir eval/reports/day15-community-repro",
+    "return_code": 0,
+    "community_repro_exact_match": true,
+    "files": {
+      "community_summary.json": {
+        "expected_sha256": "3f1de2f5882d8409ed51d9c59411907debf11e5dedc6fec6846ba59cfe8afcff",
+        "repro_sha256": "3f1de2f5882d8409ed51d9c59411907debf11e5dedc6fec6846ba59cfe8afcff",
+        "canonical_lf": true,
+        "exact_match": true
+      },
+      "community_report.md": {
+        "expected_sha256": "95b5f3cf7135519b9371822c7df12b15fb3335f89a57c20d5a107bfdf082a461",
+        "repro_sha256": "95b5f3cf7135519b9371822c7df12b15fb3335f89a57c20d5a107bfdf082a461",
+        "canonical_lf": true,
+        "exact_match": true
+      }
+    }
+  },
   "readme_quickstart_passed": true,
   "readme_quickstart": {
     "command": "python -B -m compactor.check --dataset data/eval_ood.jsonl --baseline examples/ood_head_tail.jsonl --candidate examples/ood_rules.jsonl --contract-mode agnostic --fail-on-regression",
@@ -164,7 +194,7 @@
     "return_code": 0,
     "unit_tests_passed": true,
     "summary": [
-      "Ran 54 tests in 8.197s",
+      "Ran 55 tests in 8.292s",
       "",
       "OK (skipped=2)"
     ]

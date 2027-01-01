@@ -1,0 +1,63 @@
+{
+  "run_id": "day15-community",
+  "run_config_sha256": "8a24ae374d7ed542dbd2f1ed195a15fc184eabaf4048602067498be996532f48",
+  "config": {
+    "run_id": "day15-community",
+    "methods": [
+      "rtk_pipe",
+      "headroom",
+      "llmlingua2"
+    ],
+    "r1_1_inputs_sha256": "645650732f5f44ac3ad48cfee14f413cee66b304c71daab7163fd9d54b1dc53b",
+    "gold_manifest_sha256": "c204b471e356ed4d51d762665331f78d1a1f2e871c2b375762a1494f0468d307",
+    "primary_reader_model": "qwen2.5-coder:14b",
+    "llmlingua2": {
+      "model": "microsoft/llmlingua-2-xlm-roberta-large-meetingbank",
+      "rate": 0.5,
+      "force_tokens": [
+        "\n",
+        "."
+      ],
+      "drop_consecutive": true
+    },
+    "headroom": {
+      "model": "gpt-4o",
+      "mode": "default_compress_with_tool_calls_pairing"
+    },
+    "rtk": {
+      "invocation": "rtk.exe pipe -f <cmd_mapped_filter_or_log>"
+    }
+  },
+  "tools": {
+    "rtk_pipe": {
+      "version": "rtk 1.4.0",
+      "binary_sha256": "170aa3d740ebeea2ab33828be5ea5afd5fc7b953a47d58d53e196bb8411042ab",
+      "counts": {
+        "fresh30": 30,
+        "cf6": 6,
+        "inj4": 4
+      }
+    },
+    "headroom": {
+      "version": "0.47.0",
+      "counts": {
+        "fresh30": 30,
+        "cf6": 6,
+        "inj4": 4
+      }
+    },
+    "llmlingua2": {
+      "version": "0.2.2",
+      "model": "microsoft/llmlingua-2-xlm-roberta-large-meetingbank",
+      "device": "cpu",
+      "load_ms": 11413.75,
+      "counts": {
+        "fresh30": 30,
+        "cf6": 6,
+        "inj4": 4
+      }
+    }
+  },
+  "compressors_completed_utc": "2027-01-01T14:56:39.222326+00:00",
+  "reader_primary_completed_utc": "2027-01-01T15:29:49.087379+00:00"
+}

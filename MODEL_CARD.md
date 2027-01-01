@@ -15,7 +15,7 @@
 - **Strengths**:
   - Outperforms query-free `squeez_generic` on Track A (`Q1 90.0% vs 70.0%`, `Both Correct 23/30 vs 18/30`, `-30.3%` user / `-23.6%` full-rendered Reader tokens).
   - Improves over `v0.1` on primary Reader `Both Correct` (`23/30 vs 21/30`), `Tuple Recall` (`72.5% vs 65.0%`), and `CF-6` (`6/6 vs 5/6`); secondary Reader `qwen3:14b` is **mixed** vs `v0.1` (`Q1 27/30 [90.0%] vs 28/30 [93.3%]`, `Q2 25/30 [83.3%] vs 23/30 [76.7%]`).
-  - Only method achieving `6/6` Q1 flip consistency on `Derived-CF-6` (driven by parent `012-q1`, where `raw`/`rules`/`lexical_retrieval` hit the 256-token Reader JSON limit).
+  - Only method **among pre-registered `day9-r1` methods** achieving `6/6` Q1 flip consistency on `Derived-CF-6` (driven by parent `012-q1`, where `raw`/`rules`/`lexical_retrieval` hit the 256-token Reader JSON limit; post-hoc `headroom` also achieves `6/6`).
 - **Limitations**:
   - **Ties zero-GPU `rules`** on primary Reader Fresh-30 (`Q1 27/30`, `Q2 24/30`, `Both Correct 23/30`), while costing **`+98.4s`** extra warm time plus **`46,933`** rendered compressor input tokens and **`8,711`** output tokens.
   - Full-rendered Dual-Q Reader savings vs `rules` is **`16.5%`** (below `20%` GO threshold; user-message-only is `21.7%`).

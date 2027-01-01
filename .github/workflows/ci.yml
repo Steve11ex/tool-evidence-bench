@@ -30,16 +30,21 @@ jobs:
       - name: Run unit tests
         run: python -B -m unittest discover -s tests -q
 
-      - name: Verify exact canonical LF report reproduction
+      - name: Verify exact canonical LF report reproduction (core + community addendum)
         run: |
           python -B scripts/evaluate_day10.py --run-id day9-r1 --verify-mode release --out-dir eval/reports/day9-r1-repro
+          python -B scripts/evaluate_community.py --verify-mode release --out-dir eval/reports/day15-community-repro
           python -B -c "
           import hashlib, pathlib
-          for name in ('day10_summary.json', 'day10_report.md', 'day10_failure_bank.json', 'day10_failure_bank.md'):
-              a = hashlib.sha256((pathlib.Path('eval/reports/day9-r1') / name).read_bytes()).hexdigest()
-              b = hashlib.sha256((pathlib.Path('eval/reports/day9-r1-repro') / name).read_bytes()).hexdigest()
-              assert a == b, f'Hash mismatch on {name}: {a} != {b}'
-          print('Exact canonical LF hash match: 4/4')
+          for base, repro, names in (
+              ('eval/reports/day9-r1', 'eval/reports/day9-r1-repro', ('day10_summary.json', 'day10_report.md', 'day10_failure_bank.json', 'day10_failure_bank.md')),
+              ('eval/reports/day15-community', 'eval/reports/day15-community-repro', ('community_summary.json', 'community_report.md')),
+          ):
+              for name in names:
+                  a = hashlib.sha256((pathlib.Path(base) / name).read_bytes()).hexdigest()
+                  b = hashlib.sha256((pathlib.Path(repro) / name).read_bytes()).hexdigest()
+                  assert a == b, f'Hash mismatch on {base}/{name}: {a} != {b}'
+          print('Exact canonical LF hash match: 6/6')
           "
 
       - name: Run compactor.check CI regression example
